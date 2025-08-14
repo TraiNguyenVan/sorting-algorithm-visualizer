@@ -1,0 +1,43 @@
+:root {
+    --max: 100;
+}
+
+#chart {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    height: 320px;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+#bars {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 2px;
+    align-items: end;
+    border-left: 1px solid black;
+    border-bottom: 1px solid black;
+    padding: 12px 12px 0 0 ;
+}
+
+.bar { 
+    width: var(--width);
+    height: calc((var(--value)/var(--max)) * 100%);
+    background-color: pink;
+    position: relative;
+}
+
+.bar::after { 
+    content: attr(value);
+    position: absolute;
+    transform: translateX(-50%);
+    left: 50%;
+    top: -22px; 
+    font-size: 20%;
+}
+
+#interact {
+    width: 300px;   
+    margin: 0 auto;
+
+}
